@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudoku Skip List</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Sudoku <span>Skip List</span></h1>
+    <p class="subtitle">Estrutura de Dados II · Luigi · Antônio · Clara · Miracle</p>
+  </div>
+  <div class="stats-pill" id="topStats">—</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="buscar">Buscar</button>
+  <button class="tab" data-tab="manipular">Manipular</button>
+  <button class="tab" data-tab="stats">Estatísticas</button>
+  <button class="tab" data-tab="estrutura">Estrutura</button>
+  <button class="tab" data-tab="benchmark">Benchmark</button>
+  <button class="tab" data-tab="animacao">Animação</button>
+</nav>
+
+<main>
+
+<section class="panel active" data-panel="buscar">
+  <h2>Buscar solução</h2>
+  <p class="hint">Cole um puzzle de 81 dígitos (use <code>0</code> para células vazias).</p>
+  <div class="row">
+    <input type="text" id="searchKey" maxlength="81" placeholder="0040000179603..." spellcheck="false" />
+    <button id="searchBtn" class="primary">Buscar</button>
+    <button id="randomKeyBtn">Aleatório</button>
+  </div>
+  <div id="searchFeedback" class="feedback"></div>
+  <div class="grid-pair">
+    <div>
+      <h3>Puzzle</h3>
+      <div id="puzzleGrid" class="sudoku-grid"></div>
+    </div>
+    <div>
+      <h3>Solução</h3>
+      <div id="solutionGrid" class="sudoku-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" data-panel="manipular">
+  <h2>Inserir / Remover</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Inserir</h3>
+      <input type="text" id="insertKey" maxlength="81" placeholder="puzzle (81 dígitos)" spellcheck="false" />
+      <input type="text" id="insertValue" maxlength="81" placeholder="solução (81 dígitos)" spellcheck="false" />
+      <button id="insertBtn" class="primary">Inserir</button>
+      <div id="insertFeedback" class="feedback"></div>
+    </div>
+    <div class="card">
+      <h3>Remover</h3>
+      <input type="text" id="deleteKey" maxlength="81" placeholder="puzzle a remover" spellcheck="false" />
+      <button id="deleteBtn" class="danger">Remover</button>
+      <div id="deleteFeedback" class="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" data-panel="stats">
+  <h2>Estatísticas</h2>
+  <div class="metric-row">
+    <div class="metric"><span class="label">Tamanho</span><span class="value" id="mSize">—</span></div>
+    <div class="metric"><span class="label">Nível atual</span><span class="value" id="mLevel">—</span></div>
+    <div class="metric"><span class="label">MAX_LEVEL</span><span class="value" id="mMax">—</span></div>
+  </div>
+  <h3>Distribuição de alturas</h3>
+  <svg id="heightChart" class="chart"></svg>
+  <h3>Histórico de buscas (últimas 50)</h3>
+  <table id="historyTable">
+    <thead><tr><th>#</th><th>Chave</th><th>Achou?</th><th>Comparações</th><th>µs</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <button id="refreshStatsBtn">Atualizar</button>
+</section>
+
+<section class="panel" data-panel="estrutura">
+  <h2>Estrutura da Skip List</h2>
+  <p class="hint">Cada coluna é um nó; a altura representa o nível sorteado. Linhas horizontais coloridas são os ponteiros <code>forward[i]</code> em cada nível.</p>
+  <div class="row">
+    <label>Quantos nós: <input type="number" id="structureN" min="5" max="60" value="20" /></label>
+    <label>Offset: <input type="number" id="structureOffset" min="0" value="0" /></label>
+    <button id="structureBtn" class="primary">Renderizar</button>
+  </div>
+  <div class="svg-wrap"><svg id="structureSvg"></svg></div>
+</section>
+
+<section class="panel" data-panel="benchmark">
+  <h2>Benchmark — dict vs SkipList vs list linear</h2>
+  <p class="hint">Compara as três estruturas com a mesma carga de dados retirada da SkipList atual.</p>
+  <div class="row">
+    <label>N: <input type="number" id="benchN" min="100" max="50000" step="100" value="5000" /></label>
+    <button id="benchBtn" class="primary">Rodar benchmark</button>
+  </div>
+  <div id="benchSummary" class="feedback"></div>
+  <div class="charts-row">
+    <div><h3>Inserção (ms)</h3><svg id="benchInsertChart" class="chart"></svg></div>
+    <div><h3>Busca (ms)</h3><svg id="benchSearchChart" class="chart"></svg></div>
+  </div>
+</section>
+
+<section class="panel" data-panel="animacao">
+  <h2>Animação da busca</h2>
+  <p class="hint">Mostra o caminho percorrido pela busca: avança no nível atual enquanto o próximo é menor; desce de nível quando passa do alvo.</p>
+  <div class="row">
+    <input type="text" id="animKey" maxlength="81" placeholder="chave a buscar" spellcheck="false" />
+    <button id="animPickBtn">Pegar uma da lista</button>
+    <button id="animBtn" class="primary">Buscar com animação</button>
+    <label>Velocidade: <input type="range" id="animSpeed" min="100" max="1500" value="500" /></label>
+  </div>
+  <div id="animDescription" class="feedback"></div>
+  <div class="svg-wrap"><svg id="animSvg"></svg></div>
+</section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
